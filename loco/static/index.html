@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCO Graph Memory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to results</a>
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 9L22 8L15 23Z" fill="none" stroke="#6c7f94" stroke-width="1.5"/><circle cx="8" cy="9" r="3.5" fill="#f2a65a"/><circle cx="22" cy="8" r="3.5" fill="#7c9cff"/><circle cx="15" cy="23" r="3.5" fill="#b78cff"/></svg>
+    <div><h1>LOCO Graph Memory</h1><p>Local memory that remembers why things connect</p></div>
+  </div>
+  <form id="search" role="search" autocomplete="off">
+    <label for="q" class="sr">Search memory for a topic, person, document, decision or id</label>
+    <input id="q" name="q" list="suggest" placeholder="Search a topic, person, decision or id" required>
+    <datalist id="suggest"></datalist>
+    <button type="submit">Recall</button>
+  </form>
+</header>
+<div id="error" role="alert" hidden></div>
+<section id="stats" aria-label="Memory statistics"></section>
+<section id="judge" aria-label="Judge mode, one-click scenarios">
+  <span class="label">Judge mode</span>
+  <div id="presets" role="group" aria-label="Scenario presets. Press 1 to 4 to run one."></div>
+  <p id="blurb" class="blurb" aria-live="polite">Each preset runs real Relate queries and traces the relationship path in the graph.</p>
+</section>
+<section id="samples" aria-label="Sample queries"><span class="label">Try</span></section>
+<main>
+  <section class="card" aria-label="Graph visualization">
+    <div class="card-head"><h2 id="graph-title">Graph</h2><div id="legend" aria-label="Legend"></div></div>
+    <svg id="graph" viewBox="0 0 900 620" role="group" aria-label="Relationship graph. Nodes are focusable buttons."></svg>
+    <p class="hint">Click or press Enter on a node to refocus. Use Trace path on a result to light up its relationships.</p>
+  </section>
+  <section class="card" id="panel" aria-label="Results">
+    <div role="tablist" aria-label="Views">
+      <button role="tab" id="tab-context" aria-controls="view" aria-selected="true" data-tab="context">Context pack</button>
+      <button role="tab" id="tab-impact" aria-controls="view" aria-selected="false" data-tab="impact">Impact</button>
+      <button role="tab" id="tab-compare" aria-controls="view" aria-selected="false" data-tab="compare">Flat vs graph</button>
+      <button role="tab" id="tab-health" aria-controls="view" aria-selected="false" data-tab="health">Health <span id="health-count" class="count"></span></button>
+    </div>
+    <div id="view" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  </section>
+</main>
+<footer>One Relate .rl file. No server, no network calls, no API keys.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

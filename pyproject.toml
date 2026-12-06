@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loco-graph-memory"
+version = "0.1.0"
+description = "Local memory that remembers why things connect, stored in one embedded Relate file."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Madhav Madupu" }]
+dependencies = ["relate-db>=1.5"]
+
+[project.urls]
+Homepage = "https://github.com/madhavmadupu/relate-loco-graph-memory"
+Repository = "https://github.com/madhavmadupu/relate-loco-graph-memory"
+Issues = "https://github.com/madhavmadupu/relate-loco-graph-memory/issues"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+loco = "loco.cli:main"
+
+[tool.setuptools]
+packages = ["loco"]
+
+[tool.setuptools.package-data]
+loco = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
