@@ -1,0 +1,4 @@
+$ ls -l data/demo.rl && python -m pytest -q
+-rw------- 1 root nogroup 90112 Dec  6 12:02 data/demo.rl
+..................................                                       [100%]
+34 passed in 5.90s

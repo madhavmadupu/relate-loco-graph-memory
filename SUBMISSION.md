@@ -30,7 +30,7 @@ Graph memory for agents is a crowded category. LOCO is not another fact store.
 - **Judge mode.** Four one-click presets (keys 1 to 4) run real Relate queries and trace the relationship path in the graph.
 - **Add memory.** CLI, JSON API and MCP tools add notes, decisions, actions, people, topics, claims and typed links. Writes are schema-checked and atomic. Superseding a decision updates its status.
 - **Agent ready.** `--json` on every command and `loco mcp` (MCP over stdio, read-only mode available).
-- **Local UI.** Dark blueprint style, interactive SVG graph, keyboard accessible, no CDN. Design sources are listed in `docs/MOODBOARD.md`.
+- **Local UI.** Minimal dark style with a faint grid, interactive SVG graph, keyboard accessible, no CDN. Design sources are listed in `docs/MOODBOARD.md`.
 
 **How Relate is used and why.** Relate is the only datastore, run embedded in the process on a single file (`data/demo.rl`, 49 nodes and 104 relationships). Embedded and single-file fit local, private, portable memory, and graph traversal is what makes dependencies and ownership queryable. Reads use `read_only=True` opens that never change the file. Writes run in transactions. Everything is Cypher: `MERGE` for idempotent seeding, parameterised multi-hop traversal, negated pattern predicates for orphans, aggregation for stats, indexes on node ids.
 

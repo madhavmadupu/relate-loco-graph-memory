@@ -1,0 +1,23 @@
+Keyword search found 2 item(s) that mention "edge gpu". The graph found 19 connected item(s); 8 decision, action, claim or document item(s) never mention it and are reachable only through relationship paths, and 7 memory warning(s) touch the context.
+
+FLAT KEYWORD SEARCH (2)  Keyword match on names and summaries. No relationships, so no paths, owners or warnings.
+  - Decision: Run perception on the edge GPU module
+  - Topic: Edge compute
+
+ONLY THE GRAPH FINDS (8)
+  - Action: Collect occluded leaf dataset  [in_progress] [fresh]
+      path: "Run perception on the edge GPU module" -[ENABLES]-> "Collect occluded leaf dataset"
+  - Document: Edge compute benchmark  [current] [old]
+      path: "Run perception on the edge GPU module" -[BASED_ON]-> "Edge compute benchmark"
+  - Claim: Leaf occlusion drops detection recall to 61 percent  [asserted] [aging]
+      path: "Run perception on the edge GPU module" <-[SUPPORTS]- "Leaf occlusion drops detection recall to 61 percent"
+  - Claim: Perception fits inside a 15 W power budget  [asserted] [old] [contradicted_claim]
+      path: "Run perception on the edge GPU module" -[BASED_ON]-> "Perception fits inside a 15 W power budget"
+  - Action: Run sealed enclosure thermal soak test  [open] [aging] [stale_action]
+      path: "Run perception on the edge GPU module" <-[DEPENDS_ON]- "Run sealed enclosure thermal soak test"
+  - Action: Plan the 14 Dec field trial  [open] [fresh]
+      path: "Run perception on the edge GPU module" <-[DEPENDS_ON]- "Run sealed enclosure thermal soak test" -[BLOCKS]-> "Plan the 14 Dec field trial"
+  - Document: Leaf occlusion notes  [current] [aging]
+      path: "Run perception on the edge GPU module" <-[SUPPORTS]- "Leaf occlusion drops detection recall to 61 percent" <-[STATES]- "Leaf occlusion notes"
+  - Claim: The edge module throttles after 20 minutes in a sealed enclosure  [asserted] [aging]
+      path: "Run perception on the edge GPU module" -[BASED_ON]-> "Perception fits inside a 15 W power budget" <-[CONTRADICTS]- "The edge module throttles after 20 minutes in a sealed enclosure"
